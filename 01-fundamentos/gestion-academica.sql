@@ -1,5 +1,6 @@
-/*ejercicio 1*/
-/*Tabla Estudiantes*/
+-- All example rows in this file are synthetic educational data.
+/* Exercise 1 */
+/* Table Students */
 create database estudiantes;
 use estudiantes;
 create table Estudiante (
@@ -9,14 +10,14 @@ create table Estudiante (
     Email varchar(100)
 );
 
-/*Tabla Curso*/
+/* Table Courses */
 create table Curso (
     CursoID int primary key,
     NombreCurso varchar(100),
     Créditos int
 );
 
-/*Tabla Inscripción*/
+/* Table Enrollments */
 create table Inscripción (
     InscripciónID int primary key,
     FechaInscripción date,
@@ -27,8 +28,8 @@ create table Inscripción (
     foreign key (CursoID) references Curso(CursoID)
 );
 
-/*ejercicio 2*/
-/*Tabla Paciente*/
+/* Exercise 2 */
+/* Table Patients */
 create database pacientes;
 use pacientes;
 create table Paciente (
@@ -38,14 +39,14 @@ create table Paciente (
     FechaNacimiento date
 );
 
-/*Tabla Medico*/
+/* Table Doctors */
 create table Medico (
     MedicoID int primary key,
     Nombre varchar(50),
     Especialidad varchar(100)
 );
 
-/*Tabla Cita*/
+/* Table Appointments */
 create table Cita (
     CitaID int primary key,
     FechaCita date,

@@ -1,3 +1,4 @@
+-- All example rows in this file are synthetic educational data.
 create database universidad;
 use universidad;
 
@@ -19,7 +20,7 @@ CREATE TABLE Instructor (
     HireDate DATE
 );
 
--- Tabla intermedia para Course-Instructor
+-- Junction table for the Course-Instructor many-to-many relationship
 CREATE TABLE CourseInstructors (
     CourseID INT,
     InstructorID INT,
@@ -28,7 +29,7 @@ CREATE TABLE CourseInstructors (
     FOREIGN KEY (InstructorID) REFERENCES Instructor(InstructorID)
 );
 
--- Tabla intermedia para Student-Course
+-- Junction table for the Student-Course many-to-many relationship
 CREATE TABLE Enrollments (
     StudentID INT,
     CourseID INT,
@@ -37,26 +38,26 @@ CREATE TABLE Enrollments (
     FOREIGN KEY (CourseID) REFERENCES Course(CourseID)
 );
 
--- Insertar cursos
+-- Insert courses
 INSERT INTO Course (CourseName, Credits) VALUES
 ('Matemáticas', 3),
 ('Programación', 4);
 
--- Insertar estudiantes
+-- Insert students
 INSERT INTO Student (Name, EnrollmentDate) VALUES
 ('Juan Perez', '2023-09-01'),
 ('Ana Gomez', '2023-09-01');
 
--- Insertar profesores
+-- Insert instructors
 INSERT INTO Instructor (Name, HireDate) VALUES
 ('Dr. Smith', '2020-01-10'),
 ('Prof. Johnson', '2019-02-15');
 
--- Asociar profesores a cursos
+-- Assign instructors to courses
 INSERT INTO CourseInstructors (CourseID, InstructorID) VALUES
 (1, 1), (2, 2);
 
--- Matricular estudiantes en cursos
+-- Enroll students in courses
 INSERT INTO Enrollments (StudentID, CourseID) VALUES
 (1, 1), (1, 2), (2, 2);
 

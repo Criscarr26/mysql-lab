@@ -1,7 +1,9 @@
-/*ejercicio 11 al 20*/
+-- All example rows in this file are synthetic educational data.
+/* Exercises 11 through 20. */
+create database if not exists libros;
 use libros;
 drop table if exists libros;
-/*ejercicio 11*/
+/* Exercise 11 */
 create table libros(
   codigo int,
   titulo varchar(20),
@@ -20,9 +22,10 @@ create table libros(
 
 select * from libros;
 insert into libros (codigo , titulo, editorial) values (6, 'El alpeh', 'planeta');
-insert into libros (codigo , titulo, editorial) values (1, 'El alpeh', 'planeta');
+-- Expected error: duplicate primary key, kept as a commented teaching example.
+-- insert into libros (codigo , titulo, editorial) values (1, 'El alpeh', 'planeta');
 
-/*ejercicio 11 (A)*/
+/* Exercise 11 (A) */
 create database clientes;
 use clientes;
 drop table if exists clientes;
@@ -43,9 +46,10 @@ create table clientes(
  select * from clientes;
  insert into clientes (documento, nombre, apellido) values ('12345678', 'Ana', 'Garcia');
  insert into clientes (documento, domicilio) values ('12345679', 'urquiza 344');
- insert into clientes (documento, nbombre, apellido) values ('23222222', 'Ana', 'Garcia');
+  -- Expected error: the column is misspelled and the document duplicates the primary key.
+  -- insert into clientes (documento, nbombre, apellido) values ('23222222', 'Ana', 'Garcia');
  
- /*ejercicio 11 (B)*/
+ /* Exercise 11 (B) */
  create database alumnos;
  use alumnos;
  drop table if exists alumnos;
@@ -68,9 +72,10 @@ create table clientes(
  
 select * from alumnos;
 insert into alumnos (legajo, documento, apellido, nombre) values('C243', '23545345', 'Perez','Mariana'), ('B253','20254125', 'Perez','Mariana');
-insert into alumnos (legajo, documento, apellido, nombre) values('A233','24356345', 'Perez','Mariana');
+ -- Expected error: duplicate primary key legajo A233.
+ -- insert into alumnos (legajo, documento, apellido, nombre) values('A233','24356345', 'Perez','Mariana');
 
-/*Ejercicio 12*/
+/* Exercise 12 */
 create database medicamentos;
 drop table if exists medicamentos;
 use medicamentos;
@@ -87,11 +92,12 @@ describe medicamentos;
 insert into medicamentos (nombre, laboratorio, precio, cantidad)values('Sertal','Roche',5.2,100),
 ('Buscapina','Roche',4.10,200), ('Amoxidal 500','Bayer',15.60,100);
 select codigo, nombre, laboratorio, precio, cantidad from medicamentos;
-insert into medicamentos (codigo) values (1);
+-- Expected error: duplicate primary key codigo 1.
+-- insert into medicamentos (codigo) values (1);
 insert into medicamentos (codigo, nombre, laboratorio, precio, cantidad) values (12,'Paracetamol 500','Bago',1.90,200);
 insert into medicamentos (nombre, laboratorio, precio, cantidad) values('Bayaspirina','Bayer',2.10,150); 
 
-/*Ejercicio 13*/ /* me pide usar la misma table medicamentos por eso pongo el ejrcicio 13 aqui*/
+/* Exercise 13 */ /* Exercise 13 reuses the medications table, so it is included here. */
 describe medicamentos;
 insert into medicamentos (nombre, laboratorio,precio,cantidad) values('Sertal','Roche',5.2,100),
 ('Buscapina','Roche',4.10,200),
@@ -110,7 +116,7 @@ insert into medicamentos (nombre, laboratorio,precio,cantidad)
 values('Buscapina','Roche',4.10,200);
 select * from medicamentos;
 
-/*Ejercicio 14,me pide usar la tabla medicamentos tambien*/
+/* Exercise 14 also uses the medications table. */
 insert into medicamentos (nombre,laboratorio,precio,cantidad) values('Sertal gotas','Roche',5.2,100),
 ('Sertal compuesto','Roche',7.1,150),
 ('Buscapina','Roche',null,200),
@@ -132,14 +138,14 @@ select * from medicamentos where precio is not null;
 select * from medicamentos where laboratorio<>'';
 select * from medicamentos where laboratorio is not null;
 
-/*Ejercicio 12 (A)*/
+/* Exercise 12 (A) */
 create database videoclub;
 use videoclub;
 drop table if exists peliculas;
 create table peliculas(
 codigo int auto_increment,
-titulo varchar (30),/*(50), este numero es para la tabla del ejercicio 13*/
-actor varchar (20),/*(40), este numero es para la tabla del ejercicio 13*/
+ titulo varchar (50),
+actor varchar (20),/* (40) is the field size for the exercise 13 table. */
 duracion int,
 primary key (codigo)
 );
@@ -160,10 +166,11 @@ SET SQL_SAFE_UPDATES = 1;
 select * from peliculas;
 insert into peliculas (titulo, actor, duracion) values ('Mujer bonita', 'Richard Gere', 120);
 insert into peliculas (codigo, titulo, actor, duracion) values (1, 'Tootsie', 'D. Hoffman', 90);
-insert into peliculas (codigo, titulo, actor, duracion) values (1, 'Otra película', 'Otro Actor', 100);
+-- Expected error: duplicate primary key codigo 1.
+-- insert into peliculas (codigo, titulo, actor, duracion) values (1, 'Otra película', 'Otro Actor', 100);
 insert into peliculas (titulo, actor, duracion) values ('Un oso rojo', 'Julio Chavez', 100);
 
-/*me pide usar una tabla peliculas, asi que usare esta misma*/
+/* Reuse this movies table for the exercise. */
 insert into peliculas (titulo,actor,duracion) values('Mision imposible','Tom Cruise',120),
 ('Harry Potter y la piedra filosofal','xxx',180),
 ('Harry Potter y la camara secreta','xxx',190),
@@ -180,7 +187,7 @@ truncate table peliculas;
 insert into peliculas (titulo,actor,duracion) values('Elsa y Fred','China Zorrilla',90);
 select * from peliculas;
 
-/*Ejercicio 14, pide usar la tabla pelicula*/
+/* Exercise 14 uses the movie table. */
 truncate table peliculas;
 insert into peliculas (titulo,actor,duracion) values('Mision imposible','Tom Cruise',120),
 ('Harry Potter 1','Daniel R.',180),
@@ -201,7 +208,7 @@ update peliculas set actor='Desconocido' where actor='';
 delete from peliculas where titulo='';
 SET SQL_SAFE_UPDATES = 1;
 
-/*Ejercicio 15*/
+/* Exercise 15 */
 drop table if exists peliculas;
 use videoclub;
 create table peliculas(
@@ -228,8 +235,8 @@ monto_compra decimal (10,2) unsigned not null
 
 describe visitantes;
 
-/*El ejercicio 16 es solo informacion*/
-/*Ejercicio 17*/
+/* Exercise 16 is informational only. */
+/* Exercise 17 */
 create database concesionario;
 drop table if exists concesionario;
 use concesionario;
@@ -252,8 +259,8 @@ select * from autos where modelo='1990';
 select * from autos where precio>50000;
 
 
-drop table if exists clientes;
 use clientes;
+drop table if exists clientes;
  create table clientes(
   documento char(8),
   apellido varchar(20),
@@ -272,7 +279,7 @@ insert into clientes (documento,apellido,nombre,domicilio,telefono) values('2233
 select * from clientes where apellido = 'perez';
 select apellido, domicilio, telefono from clientes where nombre = 'Ana' 
 
-/*Ejercicio 18*/;
+/* Exercise 18 */;
 create database comercio;
 use comercio;
 create table pedidos (
@@ -284,7 +291,7 @@ create table pedidos (
     domicilio_cliente varchar (100)not null
 );
 
-/*Ejercicio 18 (A)*/
+/* Exercise 18 (A) */
 create database meteorologia;
 create table estadisticas (
     ciudad varchar(50) not null, 
@@ -294,14 +301,14 @@ create table estadisticas (
     precipitaciones_anuales int check (precipitaciones_anuales between 0 and 2000) 
 );
 
-/*Ejercicio 18 (B)*/
+/* Exercise 18 (B) */
 create table gases (
     gas varchar(50) not null, 
     temp_critica decimal(6, 2) not null check (temp_critica between -300 and 400), 
     presion_critica decimal(6, 2) unsigned not null check (presion_critica <= 300) 
 );
 
-/*Ejercicio 18 (C)*/
+/* Exercise 18 (C) */
 create table cuentas (
     numero_cuenta int unsigned not null primary key, 
     documento char(8) not null, 
@@ -309,9 +316,9 @@ create table cuentas (
     saldo decimal(15, 2) not null 
 );
 
-/*Ejercicio 19*/
-drop table if exists autos;
+/* Exercise 19 */
 use concesionario;
+drop table if exists autos;
 create table autos(
   marca varchar(15),
   modelo year,
@@ -330,7 +337,8 @@ describe autos;
  select marca,modelo from autos where modelo<>1970;
  insert into autos values('Peugeot 505',1995,'Carlos Lopez',88000);
 
-/*Ejercicio 19 (A)*/
+/* Exercise 19 (A) */
+create database if not exists empleados;
 use empleados;
 drop table if exists empleados;
  create table empleados(
@@ -355,11 +363,11 @@ insert into empleados values('Susana Duarte','30123456','f','Sucre 1234','99-02-
 insert into empleados values('Daniel Herrero','30000001','m',null,'1980-2-03');
 insert into empleados values('Ana Juarez','31123123','f',null,'19900306');
 insert into empleados values('Juan Mores','32222333','m',null,'1990-03-06 10:15');
-insert into empleados values('Hector Perez','34444555','m',null,'1990036');
+-- Expected error: 1990036 is not a valid date value.
+-- insert into empleados values('Hector Perez','34444555','m',null,'1990036');
 
-/*Ejercicio 20*/
+/* Exercise 20 */
 use videoclub;
-drop table if exists peliculas;
 truncate peliculas;
 insert into peliculas (titulo,actor,duracion) values('Mision imposible','Tom Cruise',120);
 insert into peliculas (titulo, codigo,duracion) values('Harry Potter 1', 6,90);
@@ -379,9 +387,12 @@ drop table if exists empleados;
  );
 
 truncate empleados;
-insert into empleados (nombre,documento,sexo) values('Marcela Medina','22333444','f');
-insert into empleados (domicilio,fechaingreso) values('Avellaneda 200','2005-08-16');
-insert into empleados (fechanacimiento,sueldo) values('1970-09-26',500.90);
+-- Expected error: required fechaingreso and sueldo values are omitted.
+-- insert into empleados (nombre,documento,sexo) values('Marcela Medina','22333444','f');
+-- Expected error: required documento and sueldo values are omitted.
+-- insert into empleados (domicilio,fechaingreso) values('Avellaneda 200','2005-08-16');
+-- Expected error: required documento and fechaingreso values are omitted.
+-- insert into empleados (fechanacimiento,sueldo) values('1970-09-26',500.90);
 
 select * from empleados;
 SET sql_mode = '';

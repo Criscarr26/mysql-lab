@@ -1,17 +1,18 @@
+-- All example rows in this file are synthetic educational data.
 /*
- * Normalización de una tabla de ventas (1FN -> 3FN).
- * Se parte de una tabla "ancha" que mezcla datos de cliente, producto,
- * empleado y sucursal en cada fila, y se normaliza separando cada
- * entidad en su propia tabla con claves foráneas.
+ * Normalization of a sales table (1NF -> 3NF).
+ * The starting point is a wide table that mixes customer, product, employee
+ * and branch data in every row. Each entity is then moved to its own table
+ * and related through foreign keys.
  */
 
 DROP DATABASE IF EXISTS ventas;
 CREATE DATABASE ventas;
 USE ventas;
 
-/* Tabla original SIN normalizar: cada venta repite el nombre y la ciudad
-   del cliente, el nombre y precio del producto y los datos de la sucursal.
-   Eso produce redundancia y anomalías de actualización. */
+/* Original table, NOT normalized: every sale repeats the customer's name and
+   city, the product's name and price, and the branch data.
+   This causes redundancy and update anomalies. */
 CREATE TABLE ventas_original (
     ventas_id INT PRIMARY KEY,
     fecha DATE,
@@ -29,7 +30,7 @@ CREATE TABLE ventas_original (
     descuento DECIMAL(5,2)
 );
 
-/* ── Esquema normalizado ─────────────────────────────────────────── */
+/* ── Normalized schema ─────────────────────────────────────────── */
 
 CREATE TABLE clientes (
     cliente_id INT PRIMARY KEY,
@@ -70,7 +71,7 @@ CREATE TABLE ventas (
     FOREIGN KEY (empleado_id) REFERENCES empleados(empleado_id)
 );
 
-/* ── Datos de ejemplo ────────────────────────────────────────────── */
+/* ── Sample data ────────────────────────────────────────────── */
 
 INSERT INTO clientes (cliente_id, nombre_cliente, ciudad) VALUES
 (1, 'Juan Perez', 'Michigan'),
@@ -93,7 +94,7 @@ INSERT INTO ventas (ventas_id, fecha, cliente_id, producto_id, cantidad,
 (1, '2024-10-01', 1, 1, 2, 40.00, 1, 'efectivo', 0),
 (2, '2024-10-02', 2, 2, 1, 35.00, 2, 'tarjeta', 5);
 
-/* ── Consulta: detalle de ventas reconstruido con JOINs ──────────── */
+/* ── Query: rebuild sale details with joins ──────────── */
 
 SELECT v.ventas_id,
        v.fecha,

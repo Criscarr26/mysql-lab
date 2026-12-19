@@ -1,2 +1,6 @@
-﻿Thumbs.db
+Thumbs.db
 .DS_Store
+.venv/
+_tmp_mysql/
+__pycache__/
+*.py[cod]

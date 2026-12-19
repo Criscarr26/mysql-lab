@@ -1,4 +1,5 @@
-/*ejercicio 3 y 4 (los dos son lo mismo)*/
+-- All example rows in this file are synthetic educational data.
+/* Exercises 3 and 4 (the same task). */
 /*1*/ 
 create database agenda;
 /*drop table if exists agenda;*/
@@ -15,7 +16,7 @@ insert into agenda (nombre, domicilio, telefono) values ('Juan Torres','Avellane
 /*describe agenda;*/
 select * from agenda; /*select nombre, domicilio, telefono from agenda;*/
 
-/*primera parte del ejercicio 7*/
+/* First part of exercise 7 */
 insert into agenda (nombre, domicilio, telefono) values ('Alberto Mores','Colon 123','4234567');
 insert into agenda (nombre, domicilio, telefono) values ('Juan Torres','Avellaneda 135','4458787');
 insert into agenda (nombre, domicilio, telefono) values ('Mariana Lopez','Urquiza 333','4545454');
@@ -24,7 +25,7 @@ insert into agenda (nombre, domicilio, telefono) values ('Fernando Lopez','Urqui
 select nombre, domicilio, telefono from agenda where nombre = 'Juan Torres';
 select nombre from agenda where domicilio = 'colon 123';
 select nombre,domicilio from agenda where telefono = '4545454'; 
-/*lo hago aqui para no tener que hacer otra tabla agenda*/
+/* Reuse this table instead of creating another agenda table. */
 
 /*2*/
 drop table if exists libros;
@@ -43,7 +44,7 @@ insert into libros (titulo, autor, editorial) values('El aleph','Borges','Planet
 insert into libros (titulo, autor, editorial) values ('Martin Fierro','Jose Hernandez','Emece');
 insert into libros (titulo, autor, editorial) values ('Aprenda PHP','Mario Molina','Emece');
 
-/*segunda parte del ejercicio 7(A)*/
+/* Second part of exercise 7(A) */
 insert into libros (titulo, autor, editorial) values('El aleph','Borges','Planeta');
 insert into libros (titulo, autor, editorial) values ('Martin Fierro','Jose Hernandez','Emece');
 insert into libros (titulo, autor, editorial) values ('Aprenda PHP','Mario Molina','Emece');
@@ -53,11 +54,10 @@ select titulo, editorial from libros where autor = 'Borges';
 select titulo, autor from libros where editorial = 'Emece';
 select autor, editorial from libros where titulo = 'Martin Fierro';
 select * from libros;
-/*lo hago aqui para no tener que crear otra tabla libros*/
+/* Reuse this table instead of creating another books table. */
 
-/*ejercicio 5 y 6*/
-/*1*/ /*en el 6 tambien esta la tabla de peliculas pero se le agrega lo que esta mas abajo, pero esta tabla es del 5 a excepcion de
-lo que se especifica del 6 abajo*/
+/* Exercises 5 and 6. */
+/* Exercise 6 extends the movie table from exercise 5 with the fields and queries below. */
 create database pelicula;
 use pelicula;
 create table peliculas(
@@ -74,13 +74,13 @@ insert into peliculas (nombre, actor, duracion, cantidad) values ('Mujer bonita'
 insert into peliculas (nombre, actor, duracion, cantidad) values ('Elsa y Fred','China Zorrilla',90,2);
 
 select * from peliculas;
-/*me pide que haga esto en el 6*/
-select titulo,actor from peliculas;
+/* Exercise 6 query. */
+select nombre,actor from peliculas;
 select nombre, duracion from peliculas;
 select nombre, cantidad from peliculas;
 
 /*2*/
-/*A,  me pide que haga una tabla empleados en el 5, solo le agregue mas abajo lo que me especifica el 6*/
+/* Exercise 6 extends the employee table from exercise 5. */
 create database empleados;
 use empleados;
 create table empleados(
@@ -96,13 +96,13 @@ create table empleados(
  insert into empleados (nombre, documento, sexo, domicilio, sueldobasico) values ('Ana Acosta','24345678','f','Colon 134',500);
  insert into empleados (nombre, documento, sexo, domicilio, sueldobasico) values ('Marcos Torres','27345678','m','Urquiza 479',800);
 
-/*Me pide que haga esto en el 6*/
+/* Exercise 6 query. */
 select * from empleados;
 select nombre, documento from empleados;
 select nombre, documento, sueldobasico from empleados;
 /*show tables;*/
   
-  /*B*/ /*esta tabla es del 6*/
+  /*B*/ /* This table belongs to exercise 6. */
   drop table if exists articulos;
   create database articulos;
   use articulos;
@@ -121,7 +121,7 @@ insert into articulos (codigo_articulos, nombre_articulos, descripcion, precio) 
 select * from articulos;
 select codigo_articulos, descripcion, precio from articulos;
 
-/*ejercicio 7(B)*/
+/* Exercise 7(B) */
 insert into articulos (codigo_articulos, nombre_articulos, descripcion, precio)  values (1,'impresora','Epson Stylus C45',400.80);
 insert into articulos (codigo_articulos, nombre_articulos, descripcion, precio)  values (2,'impresora','Epson Stylus C85',500);
 insert into articulos (codigo_articulos, nombre_articulos, descripcion, precio)  values (3,'monitor','Samsung 14',800);
@@ -130,10 +130,10 @@ insert into articulos (codigo_articulos, nombre_articulos, descripcion, precio) 
 
 select codigo_articulos, descripcion, precio from articulos where nombre_articulos= 'impresora';
 select codigo_articulos, descripcion, precio from articulos where nombre_articulos= 'teclado';
- /*lo hago aqui para no tener que crear otra tabla articulos*/
+ /* Reuse this table instead of creating another items table. */
  
- /*Ejercicio 8*/ /* de aqui en adelante lo hare mas facil de enteder, pero como ya comence de la forma que lo habia hecho lo dejare asi
- aunque entiendo que se entiende lo suficiente*/
+ /* Exercise 8 */ /* Later exercises use a simpler format; earlier statements are retained as written. */
+ drop table if exists articulos;
  create table articulos(
   codigo int,
   nombre varchar(20),
@@ -155,7 +155,7 @@ select * from articulos where precio >=500;
 select nombre, descripcion, precio, cantidad from articulos where cantidad <=20;
 select nombre, descripcion from articulos where precio<>100;
   
-/*ejercicio 8(A)*/
+/* Exercise 8(A) */
  create table peliculas(
   titulo varchar(20),
   actor varchar(20),
@@ -173,9 +173,9 @@ select *from peliculas where duracion<=90;
 select * from peliculas where actor<>'Tom Cruise';
 select * from peliculas where cantidad >2;
 
-/* ejercicio 8(B)*/
-drop table if exists agenda;
+/* Exercise 8(B) */
 use agenda;
+drop table if exists agenda;
 create table agenda(
 nombre varchar (30),
 apellido varchar (20), 
@@ -197,7 +197,7 @@ select * from agenda where nombre<>'Mariana';
 select * from agenda where domicilio = 'Colon 123';
 select * from agenda where telefono = '4545454';
 
-/*ejercicio 9, me pide que use la tabla agenda y usare la que acabo de crear*/
+/* Exercise 9 uses the agenda table created above. */
 select * from agenda;
 insert into agenda (nombre, apellido, domicilio, telefono) values ('Alberto', 'Mores', 'Colon 123', '4234567');
 insert into agenda (nombre, apellido, domicilio, telefono) values ('Juan', 'Torres', 'Avellaneda 135', '4458787');
@@ -210,9 +210,9 @@ delete from agenda where nombre = 'juan';
 delete from agenda where telefono ='4545454';
 set SQL_SAFE_UPDATES=1;
 
-/*ejercicio 9(A)*/
-drop table if exists libros;
+/* Exercise 9(A) */
 use libros;
+drop table if exists libros;
 create table libros(
 titulo varchar (20),
 autor varchar (30),
@@ -235,9 +235,11 @@ delete from libros where precio <'20';
 delete from libros where precio >='40';
 set SQL_SAFE_UPDATES=1;    
 
+set SQL_SAFE_UPDATES=0;
 delete from libros;
+set SQL_SAFE_UPDATES=1;
 
-/* ejercio 10(A)/ /*me pide trabajar con una tabla libros identica a esta, por eso la uso*/
+/* Exercise 10(A) reuses the books table defined above. */
 set SQL_SAFE_UPDATES=0;
 update libros set autor= 'Adrian Paenza' where autor = 'Paenza';
 update libros set precio='27.00' where autor= 'Mario Molina';
@@ -245,9 +247,9 @@ update libros set editorial='Emece S.A.' where editorial= 'Emece';
 set SQL_SAFE_UPDATES=1;  
 
 
-/*ejercicio 9(B)*/
-drop table if exists articulos;
+/* Exercise 9(B) */
 use articulos;
+drop table if exists articulos;
 create table articulos(
   codigo int,
   nombre varchar(20),
@@ -270,16 +272,16 @@ delete from articulos where nombre ='impresora';
 delete from articulos where codigo <>'4';
 set SQL_SAFE_UPDATES=1; 
 
-/*ejercicio 10(B)*//*usare la tabla de articulos por que me pide usar una exactamente igual a esta*/
+/* Exercise 10(B) reuses the matching items table defined above. */
 set SQL_SAFE_UPDATES=0;
 update articulos set precio='400' where descripcion= 'Epson Stylus C45';
 update articulos set precio='100' where nombre= 'teclado';
 update articulos set cantidad= '50', precio= '550' where codigo= '2';
 set SQL_SAFE_UPDATES=1;
 
-/*ejercicio 10*/ /*me pide usar otra tabla "agenda" pero hare un nueva, en vez de usar una de las que ya estan creadas*/
-drop table if exists agenda;
+/* Exercise 10 */ /* Create a new agenda table instead of reusing an earlier one. */
 use agenda;
+drop table if exists agenda;
 create table agenda(
   nombre varchar(30),
   apellido varchar(20),
