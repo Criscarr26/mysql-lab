@@ -91,7 +91,7 @@ Run one topic at a time. For example, `05-optimizacion/optimizacion-consultas.sq
 From the repository root, run:
 
 ```sh
-\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
 Tests parse every SQL file using SQLGlot's MySQL dialect and check that the optimization examples declare their isolated demo databases, seed synthetic rows, and use consistent date-range bounds. These tests check syntax and source contracts. As an additional runtime check, the eight SQL files were executed on a temporary MySQL 9.0.1 server, each one starting from an empty server, and all of them finished without errors:
