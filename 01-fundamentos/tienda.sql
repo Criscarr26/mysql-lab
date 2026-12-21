@@ -1,7 +1,7 @@
 -- All example rows in this file are synthetic educational data.
 /*
- * Esquema de una tienda: articulos, compradores, ordenes de compra
- * y detalle de ordenes (relacion N:M con atributos).
+ * Store schema: articles, buyers, purchase orders
+ * and order details (N:M relationship with attributes).
  */
 
 DROP DATABASE IF EXISTS tienda_2;
